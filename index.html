@@ -19,6 +19,11 @@ a,button,input,textarea{font:inherit}
 :focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--ink-soft)}
 .top b{color:var(--ink)}
+.connect{padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);font-weight:700;cursor:pointer}
+.connect[disabled]{opacity:.65;cursor:wait}
+.wallet{font-size:13px;color:var(--ink-soft);text-align:right}
+.status{margin:14px 4px 0;font-family:var(--serif);font-size:17px;min-height:1.4em}
+.txs{font-size:12px;color:var(--ink-soft);word-break:break-all;line-height:1.7}
 h1{font-family:var(--serif);font-size:clamp(44px,9vw,92px);line-height:.95;margin:26px 0 6px;letter-spacing:-.02em}
 .lede{font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);margin:0 0 8px}
 .sub{color:var(--ink-soft);font-size:15px;margin:0 0 26px;max-width:34em;line-height:1.55}
@@ -73,7 +78,7 @@ footer{margin-top:34px;color:var(--ink-soft);font-size:13px;line-height:1.6}
 .sheet.buyer,.sheet.seller{transform:none}}
 </style></head>
 <body><main>
-<div class="top"><span><b>P2P Judge</b> · GenLayer</span><span>Demo case, ready to judge</span></div>
+<div class="top"><span><b>P2P Judge</b> · GenLayer</span><span class="wallet"><button class="connect" id="connectBtn" type="button">Connect wallet</button><br><span id="walletInfo">Studio testnet · no real money</span></span></div>
 
 <h1>Two stories.<br>Evidence decides.</h1>
 <p class="lede">Buyer says paid. Seller says nothing entered.</p>
@@ -101,12 +106,13 @@ footer{margin-top:34px;color:var(--ink-soft);font-size:13px;line-height:1.6}
   <input id="ev" type="url" placeholder="https://…">
  </div>
 
- <div class="judgewrap"><button class="judge" onclick="run()">Judge this case</button></div>
+ <div class="judgewrap"><button class="judge" id="judgeBtn" type="button">Judge this case</button></div>
+ <p class="status" id="status" aria-live="polite"></p>
 
  <div class="verdict" id="out" hidden aria-live="polite">
   <span class="stamp" id="v"></span>
   <p id="r"></p>
-  <small>Demo verdict. Live, the Intelligent Contract fetches the evidence and validators agree on-chain.</small>
+  <small id="vnote"></small><div class="txs" id="txs"></div>
  </div>
 </section>
 
@@ -118,11 +124,88 @@ footer{margin-top:34px;color:var(--ink-soft);font-size:13px;line-height:1.6}
 
 <footer>P2P Judge holds no money and cannot see inside your bank. It judges the evidence both sides submit. Built on GenLayer.</footer>
 </main>
-<script>
-function run(){
- var o=document.getElementById('out');o.hidden=false;
- document.getElementById('v').textContent='Buyer supported';
- document.getElementById('r').textContent='Receipt amount and account name match the trade. Seller evidence shows no reversal.';
- o.scrollIntoView({behavior:'smooth',block:'center'});
+<script type="module">
+const CONTRACT="0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF";
+const CHAIN_HEX="0xf22f"; // 61999
+let account=null, client=null;
+const $=id=>document.getElementById(id);
+const short=a=>a.slice(0,6)+"…"+a.slice(-4);
+function setStatus(t){$("status").textContent=t||""}
+function showVerdict(stamp,reason,note,txs){
+  const o=$("out");o.hidden=false;
+  $("v").textContent=stamp;$("r").textContent=reason;$("vnote").textContent=note;
+  $("txs").innerHTML=txs||"";
+  o.scrollIntoView({behavior:"smooth",block:"center"});
 }
+function demoVerdict(why){
+  showVerdict("Buyer supported",
+   "Receipt amount and account name match the trade. Seller evidence shows no reversal.",
+   "Demo verdict — connect wallet to judge on-chain."+(why?" "+why:""),"");
+}
+async function ensureChain(){
+  try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN_HEX}]});}
+  catch(e){
+    if(e&&e.code===4902){
+      await window.ethereum.request({method:"wallet_addEthereumChain",params:[{
+        chainId:CHAIN_HEX,chainName:"GenLayer Studio",
+        rpcUrls:["https://studio.genlayer.com/api"],
+        nativeCurrency:{name:"GEN",symbol:"GEN",decimals:18}}]});
+    }else throw e;
+  }
+}
+async function connect(){
+  if(!window.ethereum){setStatus("No wallet found. Install MetaMask or OKX Wallet, then connect.");return null;}
+  setStatus("Connecting…");$("connectBtn").disabled=true;
+  try{
+    const accts=await window.ethereum.request({method:"eth_requestAccounts"});
+    account=accts[0];
+    await ensureChain();
+    const [{createClient},{studionet}]=await Promise.all([
+      import("https://esm.sh/genlayer-js@2.2.1"),
+      import("https://esm.sh/genlayer-js@2.2.1/chains")]);
+    client=createClient({chain:studionet,account,provider:window.ethereum});
+    $("connectBtn").textContent=short(account);
+    $("walletInfo").textContent="GenLayer Studio · 61999";
+    setStatus("Wallet connected. Judge this case to open it on-chain.");
+    return account;
+  }catch(e){
+    account=null;client=null;$("connectBtn").disabled=false;
+    setStatus(e&&e.code===4001?"Connection declined. Demo verdict still works below.":"Could not connect: "+(e.message||e));
+    return null;
+  }finally{$("connectBtn").disabled=false;}
+}
+$("connectBtn").addEventListener("click",connect);
+if(window.ethereum&&window.ethereum.on){
+  window.ethereum.on("accountsChanged",a=>{if(!a.length){account=null;client=null;$("connectBtn").textContent="Connect wallet";$("walletInfo").textContent="Studio testnet · no real money";}});
+}
+$("judgeBtn").addEventListener("click",async()=>{
+  if(!account||!client){demoVerdict();return;}
+  const buyer=$("buyer").value.trim(),seller=$("seller").value.trim();
+  const ev=$("ev").value.trim()||"none";
+  const amt=$("amt").value.replace(/[^0-9]/g,"")||"0";
+  if(buyer.length<=10||seller.length<=10){setStatus("Both claims need a little more detail.");return;}
+  $("judgeBtn").disabled=true;
+  try{
+    setStatus("Opening case on-chain… confirm in wallet.");
+    const before=Number(await client.readContract({address:CONTRACT,functionName:"get_case_count",args:[]}));
+    const openTx=await client.writeContract({address:CONTRACT,functionName:"open_case",
+      args:[buyer,seller,ev,"none",amt],value:0n});
+    await client.waitForTransactionReceipt({hash:openTx});
+    const after=Number(await client.readContract({address:CONTRACT,functionName:"get_case_count",args:[]}));
+    const caseId="case-"+(after>before?after:before+1);
+    setStatus("Case "+caseId+" opened. Validators judging… confirm in wallet, this can take a while.");
+    const judgeTx=await client.writeContract({address:CONTRACT,functionName:"judge_case",args:[caseId],value:0n});
+    await client.waitForTransactionReceipt({hash:judgeTx});
+    setStatus("Reading verdict…");
+    const raw=await client.readContract({address:CONTRACT,functionName:"get_case",args:[caseId]});
+    const c=typeof raw==="string"?JSON.parse(raw):raw;
+    const stamp=c.verdict==="buyer"?"Buyer supported":c.verdict==="seller"?"Seller supported":"Not enough proof";
+    showVerdict(stamp,(c.reasoning||"")+" (confidence: "+(c.confidence||"—")+")",
+      "On-chain verdict · "+caseId+" · contract "+short(CONTRACT),
+      "open_case tx: "+openTx+"<br>judge_case tx: "+judgeTx);
+    setStatus("Done. Verdict stored on-chain.");
+  }catch(e){
+    setStatus(e&&e.code===4001?"Wallet request declined. Nothing was sent.":"On-chain judging failed: "+String(e.message||e).slice(0,220));
+  }finally{$("judgeBtn").disabled=false;}
+});
 </script></body></html>
