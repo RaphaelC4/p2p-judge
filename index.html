@@ -2,11 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>P2P Judge — two stories, evidence decides</title>
+<meta name="description" content="Nigerian P2P dispute judge on GenLayer. Both sides submit claims and evidence; validators stamp a verdict on-chain.">
 <style>
 :root{
 --paper:#f3e5c3;--sheet:#fff8e7;--sheet2:#fdf1d3;--ink:#26324a;--ink-soft:#5a6378;
---stamp:#b23a2e;--green:#2e7d5b;--gold:#d9a441;--line:#d8c493;
+--stamp:#b23a2e;--green:#2e7d5b;--gold:#d9a441;--line:#d8c493;--folder:#e8cf96;--folder2:#dfc07e;--folder-edge:#c8a85e;
 --serif:Georgia,"Times New Roman",serif;--sans:Verdana,Geneva,sans-serif;
+--s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
@@ -14,27 +16,35 @@ body{margin:0;color:var(--ink);font-family:var(--sans);
 background:
 repeating-linear-gradient(0deg,transparent 0 34px,color-mix(in srgb,var(--line) 28%,transparent) 34px 35px),
 radial-gradient(120% 70% at 50% 0%,#f8ecd0,var(--paper) 70%)}
-main{max-width:1180px;margin:auto;padding:20px 16px 56px}
 a,button,input,textarea{font:inherit}
+a{color:var(--stamp)}
 :focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--ink-soft)}
-.top b{color:var(--ink)}
-.connect{padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);font-weight:700;cursor:pointer}
+.wrap{max-width:1120px;margin:auto;padding:0 var(--s2) var(--s5)}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);
+padding:14px 0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);
+border-bottom:2px solid var(--line)}
+.brand{font-family:var(--serif);font-size:22px;font-weight:700}
+.brand span{color:var(--ink-soft);font-family:var(--sans);font-size:13px;font-weight:400}
+.wallet{text-align:right}
+.connect{padding:11px 18px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);font-weight:700;cursor:pointer;min-height:44px}
 .connect[disabled]{opacity:.65;cursor:wait}
-.wallet{font-size:13px;color:var(--ink-soft);text-align:right}
-.status{margin:14px 4px 0;font-family:var(--serif);font-size:17px;min-height:1.4em}
-.txs{font-size:12px;color:var(--ink-soft);word-break:break-all;line-height:1.7}
-h1{font-family:var(--serif);font-size:clamp(44px,9vw,92px);line-height:.95;margin:26px 0 6px;letter-spacing:-.02em}
-.lede{font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);margin:0 0 8px}
-.sub{color:var(--ink-soft);font-size:15px;margin:0 0 26px;max-width:34em;line-height:1.55}
-.folder{position:relative;background:linear-gradient(180deg,#e8cf96,#dfc07e);border:2px solid #c8a85e;
-border-radius:6px 22px 10px 10px;padding:34px 14px 16px;box-shadow:0 18px 40px #7a5c1e33}
-.folder::before{content:"CASE FILE · P2P-001";position:absolute;top:-2px;left:-2px;background:#e8cf96;
-border:2px solid #c8a85e;border-bottom:0;border-radius:8px 18px 0 0;padding:8px 18px 10px;
+.connect.attn{outline:3px solid var(--stamp);outline-offset:3px;animation:nudge .5s ease 2}
+@keyframes nudge{50%{transform:scale(1.06)}}
+.wallet small{display:block;margin-top:4px;font-size:12px;color:var(--ink-soft)}
+.hero{padding:var(--s4) 0 var(--s3)}
+h1{font-family:var(--serif);font-size:clamp(42px,8vw,84px);line-height:.98;margin:0 0 var(--s2);letter-spacing:-.02em}
+.lede{font-family:var(--serif);font-size:clamp(20px,3.2vw,28px);margin:0 0 var(--s1)}
+.sub{color:var(--ink-soft);font-size:15px;margin:0;max-width:36em;line-height:1.6}
+.folder{position:relative;background:linear-gradient(180deg,var(--folder),var(--folder2));border:2px solid var(--folder-edge);
+border-radius:6px 22px 10px 10px;padding:38px 14px var(--s3);box-shadow:0 18px 40px #7a5c1e33;margin-top:var(--s3)}
+.folder::before{content:"CASE FILE";position:absolute;top:-2px;left:-2px;background:var(--folder);
+border:2px solid var(--folder-edge);border-bottom:0;border-radius:8px 18px 0 0;padding:8px 18px 10px;
 font-size:12px;font-weight:700;letter-spacing:.04em}
-.amount{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 4px 16px}
-.amount label{font-family:var(--serif);font-size:19px}
-.amount input{width:150px;padding:10px 12px;border:0;border-bottom:3px solid var(--ink);
+.casehead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:var(--s2);margin:0 4px var(--s2)}
+.example{font-size:13px;color:var(--ink-soft);margin:0}
+.amount{display:flex;align-items:center;gap:10px}
+.amount label{font-family:var(--serif);font-size:19px;margin:0}
+.amount input{width:140px;padding:8px 10px;border:0;border-bottom:3px solid var(--ink);
 background:transparent;font-family:var(--serif);font-size:24px;color:var(--ink);border-radius:0}
 .sides{display:grid;gap:14px}
 .sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:18px;
@@ -43,87 +53,131 @@ box-shadow:0 8px 18px #7a5c1e26;position:relative}
 background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px)}
 .sheet>*{position:relative}
 .sheet h2{font-family:var(--serif);margin:0 0 2px;font-size:28px}
-.who{color:var(--ink-soft);font-size:13px;margin:0 0 12px}
+.who{color:var(--ink-soft);font-size:13px;margin:0 0 var(--s1)}
 .sheet.buyer{transform:rotate(-.6deg)}
 .sheet.seller{background:var(--sheet2);transform:rotate(.6deg)}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 textarea,input[type=url]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:6px;
 background:color-mix(in srgb,var(--sheet) 70%,white);color:var(--ink);font-size:16px;line-height:1.45}
 textarea{resize:vertical;min-height:84px}
-.evidence{margin:16px 4px 0}
-.judge{width:100%;margin-top:18px;padding:18px;border:2px solid var(--ink);border-radius:8px;
-background:var(--ink);color:var(--sheet);font-family:var(--serif);font-size:22px;cursor:pointer;
+.judgewrap{text-align:center;margin-top:var(--s3)}
+.judge{width:100%;padding:18px;border:2px solid var(--ink);border-radius:8px;
+background:var(--ink);color:var(--sheet);font-family:var(--serif);font-size:22px;cursor:pointer;min-height:56px;
 box-shadow:0 6px 0 #141c2e;transition:transform .15s ease}
 .judge:active{transform:translateY(4px);box-shadow:0 2px 0 #141c2e}
-.verdict{margin-top:22px;background:var(--sheet);border:1.5px dashed var(--ink-soft);
-border-radius:6px;padding:22px 18px;text-align:center}
-.stamp{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,6vw,44px);
+.judge[disabled]{opacity:.65;cursor:wait}
+.status{margin:var(--s2) 4px 0;font-family:var(--serif);font-size:17px;min-height:1.4em;text-align:center}
+.verdict{margin-top:var(--s3);background:var(--sheet);border:1.5px dashed var(--ink-soft);
+border-radius:6px;padding:26px 18px;text-align:center}
+.stamp{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(24px,6vw,42px);
 color:var(--green);border:4px double var(--green);border-radius:8px;padding:8px 20px;
 transform:rotate(-4deg);text-transform:uppercase;letter-spacing:.03em}
+.stamp.empty{color:var(--ink-soft);border:3px dashed var(--ink-soft);font-size:clamp(18px,4.5vw,26px);text-transform:none}
 .verdict p{font-family:var(--serif);font-size:19px;line-height:1.5;max-width:36em;margin:16px auto 6px}
 .verdict small{color:var(--ink-soft)}
-.how{display:grid;gap:10px;margin-top:30px;font-size:15px;line-height:1.55}
-.how div{border-top:2px solid var(--line);padding-top:12px}
-.how b{font-family:var(--serif);font-size:18px}
-footer{margin-top:34px;color:var(--ink-soft);font-size:13px;line-height:1.6}
+.txs{font-size:12px;color:var(--ink-soft);word-break:break-all;line-height:1.7;margin-top:8px}
+section.block{margin-top:var(--s5)}
+section.block h2{font-family:var(--serif);font-size:clamp(28px,5vw,40px);margin:0 0 var(--s3)}
+.grid{display:grid;gap:var(--s3)}
+.grid div{border-top:2px solid var(--line);padding-top:14px;font-size:15px;line-height:1.6;color:var(--ink-soft)}
+.grid b{font-family:var(--serif);font-size:19px;color:var(--ink);display:block;margin-bottom:4px}
+.grid .mono{word-break:break-all;font-size:13px}
+footer{margin-top:var(--s5);border-top:2px solid var(--line);padding-top:var(--s3);
+display:grid;gap:var(--s2);color:var(--ink-soft);font-size:13px;line-height:1.7}
+footer b{color:var(--ink);font-family:var(--serif);font-size:16px}
+footer .mono{word-break:break-all}
 @media(min-width:820px){
- main{padding:28px 32px 72px}
+ .wrap{padding:0 32px 80px}
  .sides{grid-template-columns:1fr 1fr;gap:22px}
- .folder{padding:40px 28px 26px}
- .how{grid-template-columns:1fr 1fr 1fr;gap:26px}
- .judge{width:auto;padding:16px 44px}
- .judgewrap{text-align:center}
+ .folder{padding:44px 28px 28px}
+ .grid{grid-template-columns:1fr 1fr 1fr;gap:28px}
+ .judge{width:auto;padding:16px 52px}
+ footer{grid-template-columns:1.2fr 1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
-.sheet.buyer,.sheet.seller{transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+.sheet.buyer,.sheet.seller,.stamp{transform:none}}
 </style></head>
-<body><main>
-<div class="top"><span><b>P2P Judge</b> · GenLayer</span><span class="wallet"><button class="connect" id="connectBtn" type="button">Connect wallet</button><br><span id="walletInfo">Studio testnet · no real money</span></span></div>
+<body><div class="wrap">
+<header class="top">
+ <div class="brand">P2P Judge <span>on GenLayer</span></div>
+ <div class="wallet"><button class="connect" id="connectBtn" type="button">Connect wallet</button>
+ <small id="walletInfo">GenLayer Studio · testnet, no real money</small></div>
+</header>
 
-<h1>Two stories.<br>Evidence decides.</h1>
-<p class="lede">Buyer says paid. Seller says nothing entered.</p>
-<p class="sub">Put both claims and the receipt link in the file. Validators read the evidence and stamp a verdict.</p>
+<div class="hero">
+ <h1>Two stories.<br>Evidence decides.</h1>
+ <p class="lede">Buyer says paid. Seller says nothing entered.</p>
+ <p class="sub">Both sides put claim and evidence in one file. GenLayer validators read it and stamp a verdict on-chain.</p>
+</div>
 
 <section class="folder" aria-label="Case file">
- <div class="amount"><label for="amt">Trade amount ₦</label>
- <input id="amt" inputmode="numeric" value="50,000"></div>
+ <div class="casehead">
+  <p class="example">Example case — edit both stories, or write your own.</p>
+  <div class="amount"><label for="amt">Trade amount ₦</label>
+  <input id="amt" inputmode="numeric" value="50,000"></div>
+ </div>
 
  <div class="sides">
   <article class="sheet buyer">
    <h2>The buyer</h2><p class="who">Story one</p>
    <label for="buyer">Buyer claim</label>
    <textarea id="buyer">I sent ₦50,000 to the seller account. Seller no release the USDT.</textarea>
+   <label for="ev">Buyer evidence link</label>
+   <input id="ev" type="url" placeholder="Receipt, chat export, bank alert — https://…">
   </article>
   <article class="sheet seller">
    <h2>The seller</h2><p class="who">Story two</p>
    <label for="seller">Seller claim</label>
    <textarea id="seller">Alert no enter my bank. The receipt fit be fake.</textarea>
+   <label for="ev2">Seller evidence link</label>
+   <input id="ev2" type="url" placeholder="Bank statement, chat export — https://…">
   </article>
- </div>
-
- <div class="evidence">
-  <label for="ev">Evidence link — receipt, chat export, bank alert</label>
-  <input id="ev" type="url" placeholder="https://…">
  </div>
 
  <div class="judgewrap"><button class="judge" id="judgeBtn" type="button">Judge this case</button></div>
  <p class="status" id="status" aria-live="polite"></p>
 
- <div class="verdict" id="out" hidden aria-live="polite">
-  <span class="stamp" id="v"></span>
+ <div class="verdict" id="out" aria-live="polite">
+  <span class="stamp empty" id="v">Verdict will stamp here</span>
   <p id="r"></p>
-  <small id="vnote"></small><div class="txs" id="txs"></div>
+  <small id="vnote">Connect wallet, then judge. The verdict and both transaction hashes appear here.</small>
+  <div class="txs" id="txs"></div>
  </div>
 </section>
 
-<section class="how">
- <div><b>Both sides speak.</b><br>No one-sided screenshots. Each story enters the same file.</div>
- <div><b>Evidence is read.</b><br>Amount, account name, timing — checked against the trade.</div>
- <div><b>Verdict is stamped.</b><br>Buyer, seller, or not enough proof. Stored on-chain.</div>
+<section class="block">
+ <h2>How it works</h2>
+ <div class="grid">
+  <div><b>1. Both sides speak</b>No one-sided screenshots. Each story and evidence link enters the same file.</div>
+  <div><b>2. Validators read evidence</b>Amount, account name, timing — fetched and checked against the trade.</div>
+  <div><b>3. Verdict is stamped</b>Buyer, seller, or not enough proof. Reasoning stored on-chain.</div>
+ </div>
 </section>
 
-<footer>P2P Judge holds no money and cannot see inside your bank. It judges the evidence both sides submit. Built on GenLayer.</footer>
-</main>
+<section class="block">
+ <h2>Proof</h2>
+ <div class="grid">
+  <div><b>Contract</b><span class="mono">0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF</span><br>GenLayer Studio, chain 61999.</div>
+  <div><b>First judged case</b>Case-1: ₦50,000 claimed, ₦45,000 incomplete. Verdict stamped: not enough proof.</div>
+  <div><b>Open source</b><a href="https://github.com/RaphaelC4/p2p-judge">github.com/RaphaelC4/p2p-judge</a><br>Contract, app, and deployment proof.</div>
+ </div>
+</section>
+
+<section class="block">
+ <h2>Limits, plainly</h2>
+ <div class="grid">
+  <div><b>Holds no money</b>P2P Judge gives a verdict only. It cannot release USDT or refund naira.</div>
+  <div><b>Cannot see your bank</b>It judges submitted evidence. Weak evidence means “not enough proof”.</div>
+  <div><b>Testnet for now</b>Studio network, no real money at risk while the judging is tested.</div>
+ </div>
+</section>
+
+<footer>
+ <div><b>P2P Judge</b><br>Two stories. Evidence decides.<br>Built on GenLayer.</div>
+ <div>Contract<br><span class="mono">0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF</span></div>
+ <div>Network<br>GenLayer Studio · 61999<br><a href="https://github.com/RaphaelC4/p2p-judge">Source on GitHub</a></div>
+</footer>
+</div>
 <script type="module">
 const CONTRACT="0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF";
 const CHAIN_HEX="0xf22f"; // 61999
@@ -132,15 +186,11 @@ const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"…"+a.slice(-4);
 function setStatus(t){$("status").textContent=t||""}
 function showVerdict(stamp,reason,note,txs){
-  const o=$("out");o.hidden=false;
-  $("v").textContent=stamp;$("r").textContent=reason;$("vnote").textContent=note;
+  const o=$("out");
+  const v=$("v");v.textContent=stamp;v.classList.remove("empty");
+  $("r").textContent=reason;$("vnote").textContent=note;
   $("txs").innerHTML=txs||"";
   o.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function demoVerdict(why){
-  showVerdict("Buyer supported",
-   "Receipt amount and account name match the trade. Seller evidence shows no reversal.",
-   "Demo verdict — connect wallet to judge on-chain."+(why?" "+why:""),"");
 }
 async function ensureChain(){
   try{await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:CHAIN_HEX}]});}
@@ -165,23 +215,30 @@ async function connect(){
       import("https://esm.sh/genlayer-js@2.2.1/chains")]);
     client=createClient({chain:studionet,account,provider:window.ethereum});
     $("connectBtn").textContent=short(account);
+    $("connectBtn").classList.remove("attn");
     $("walletInfo").textContent="GenLayer Studio · 61999";
     setStatus("Wallet connected. Judge this case to open it on-chain.");
     return account;
   }catch(e){
-    account=null;client=null;$("connectBtn").disabled=false;
-    setStatus(e&&e.code===4001?"Connection declined. Demo verdict still works below.":"Could not connect: "+(e.message||e));
+    account=null;client=null;
+    setStatus(e&&e.code===4001?"Connection declined. Connect when you are ready to judge.":"Could not connect: "+(e.message||e));
     return null;
   }finally{$("connectBtn").disabled=false;}
 }
 $("connectBtn").addEventListener("click",connect);
 if(window.ethereum&&window.ethereum.on){
-  window.ethereum.on("accountsChanged",a=>{if(!a.length){account=null;client=null;$("connectBtn").textContent="Connect wallet";$("walletInfo").textContent="Studio testnet · no real money";}});
+  window.ethereum.on("accountsChanged",a=>{if(!a.length){account=null;client=null;$("connectBtn").textContent="Connect wallet";$("walletInfo").textContent="GenLayer Studio · testnet, no real money";}});
 }
 $("judgeBtn").addEventListener("click",async()=>{
-  if(!account||!client){demoVerdict();return;}
+  if(!account||!client){
+    setStatus("Connect wallet first — judging happens on-chain, with your signature.");
+    const b=$("connectBtn");b.classList.add("attn");b.focus();
+    window.scrollTo({top:0,behavior:"smooth"});
+    return;
+  }
   const buyer=$("buyer").value.trim(),seller=$("seller").value.trim();
   const ev=$("ev").value.trim()||"none";
+  const ev2=$("ev2").value.trim()||"none";
   const amt=$("amt").value.replace(/[^0-9]/g,"")||"0";
   if(buyer.length<=10||seller.length<=10){setStatus("Both claims need a little more detail.");return;}
   $("judgeBtn").disabled=true;
@@ -189,7 +246,7 @@ $("judgeBtn").addEventListener("click",async()=>{
     setStatus("Opening case on-chain… confirm in wallet.");
     const before=Number(await client.readContract({address:CONTRACT,functionName:"get_case_count",args:[]}));
     const openTx=await client.writeContract({address:CONTRACT,functionName:"open_case",
-      args:[buyer,seller,ev,"none",amt],value:0n});
+      args:[buyer,seller,ev,ev2,amt],value:0n});
     await client.waitForTransactionReceipt({hash:openTx});
     const after=Number(await client.readContract({address:CONTRACT,functionName:"get_case_count",args:[]}));
     const caseId="case-"+(after>before?after:before+1);
