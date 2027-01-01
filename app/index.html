@@ -12,14 +12,12 @@
 }
 *{box-sizing:border-box}
 html,body{overflow-x:clip}
-body{margin:0;color:var(--ink);font-family:var(--sans);
-background:
-repeating-linear-gradient(0deg,transparent 0 34px,color-mix(in srgb,var(--line) 28%,transparent) 34px 35px),
-radial-gradient(120% 70% at 50% 0%,#f8ecd0,var(--paper) 70%)}
+body{margin:0;color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;
+background:radial-gradient(120% 70% at 50% 0%,#f8ecd0,var(--paper) 70%)}
 a,button,input,textarea{font:inherit}
 a{color:var(--stamp)}
 :focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
-.wrap{max-width:1120px;margin:auto;padding:0 var(--s2) var(--s5)}
+.wrap{max-width:1120px;margin:auto;padding:0 var(--s2) var(--s4);width:100%;flex:1}
 .top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:var(--s2);
 padding:14px 0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(6px);
 border-bottom:2px solid var(--line)}
@@ -49,16 +47,14 @@ background:transparent;font-family:var(--serif);font-size:24px;color:var(--ink);
 .sides{display:grid;gap:14px}
 .sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:18px;
 box-shadow:0 8px 18px #7a5c1e26;position:relative}
-.sheet::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;
-background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px)}
-.sheet>*{position:relative}
+
 .sheet h2{font-family:var(--serif);margin:0 0 2px;font-size:28px}
 .who{color:var(--ink-soft);font-size:13px;margin:0 0 var(--s1)}
 .sheet.buyer{transform:rotate(-.6deg)}
 .sheet.seller{background:var(--sheet2);transform:rotate(.6deg)}
 label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}
 textarea,input[type=url]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:6px;
-background:color-mix(in srgb,var(--sheet) 70%,white);color:var(--ink);font-size:16px;line-height:1.45}
+background:#fffdf4;color:var(--ink);font-size:16px;line-height:1.45}
 textarea{resize:vertical;min-height:84px}
 .judgewrap{text-align:center;margin-top:var(--s3)}
 .judge{width:100%;padding:18px;border:2px solid var(--ink);border-radius:8px;
@@ -82,17 +78,35 @@ section.block h2{font-family:var(--serif);font-size:clamp(28px,5vw,40px);margin:
 .grid div{border-top:2px solid var(--line);padding-top:14px;font-size:15px;line-height:1.6;color:var(--ink-soft)}
 .grid b{font-family:var(--serif);font-size:19px;color:var(--ink);display:block;margin-bottom:4px}
 .grid .mono{word-break:break-all;font-size:13px}
-footer{margin-top:var(--s5);border-top:2px solid var(--line);padding-top:var(--s3);
-display:grid;gap:var(--s2);color:var(--ink-soft);font-size:13px;line-height:1.7}
-footer b{color:var(--ink);font-family:var(--serif);font-size:16px}
-footer .mono{word-break:break-all}
+
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0 0}
+nav.tabs a{padding:10px 16px;border:2px solid var(--line);border-radius:999px;color:var(--ink);
+text-decoration:none;font-weight:700;font-size:14px;background:var(--sheet);min-height:44px;display:inline-flex;align-items:center}
+nav.tabs a[aria-current="page"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.view{display:none}
+.view.active{display:block}
+.pager{display:flex;justify-content:space-between;gap:var(--s2);margin-top:var(--s4);flex-wrap:wrap}
+.pager a,.cta{display:inline-flex;align-items:center;min-height:52px;padding:14px 26px;border-radius:8px;
+border:2px solid var(--ink);background:var(--sheet);color:var(--ink);font-family:var(--serif);
+font-size:19px;font-weight:700;text-decoration:none}
+.pager a.next,.cta{background:var(--ink);color:var(--sheet)}
+.proofstrip{margin-top:var(--s4);background:var(--sheet);border:2px solid var(--line);border-radius:10px;
+padding:var(--s3);display:grid;gap:var(--s2);font-size:15px;line-height:1.6}
+.proofstrip b{font-family:var(--serif);font-size:19px}
+.proofstrip .mono{word-break:break-all;font-size:13px}
+footer.site{background:var(--ink);color:var(--sheet);margin-top:var(--s5)}
+footer.site .fin{max-width:1120px;margin:auto;padding:var(--s4) var(--s2);display:grid;gap:var(--s3);font-size:15px;line-height:1.7}
+footer.site b{font-family:var(--serif);font-size:22px}
+footer.site a{color:var(--gold);font-weight:700}
+footer.site .mono{word-break:break-all;font-size:13px}
 @media(min-width:820px){
  .wrap{padding:0 32px 80px}
  .sides{grid-template-columns:1fr 1fr;gap:22px}
  .folder{padding:44px 28px 28px}
  .grid{grid-template-columns:1fr 1fr 1fr;gap:28px}
  .judge{width:auto;padding:16px 52px}
- footer{grid-template-columns:1.2fr 1fr 1fr}
+ footer.site .fin{grid-template-columns:1.2fr 1fr 1fr;padding:var(--s4) 32px}
+ .proofstrip{grid-template-columns:1fr 1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 .sheet.buyer,.sheet.seller,.stamp{transform:none}}
@@ -104,12 +118,33 @@ footer .mono{word-break:break-all}
  <small id="walletInfo">GenLayer Studio · testnet, no real money</small></div>
 </header>
 
+<nav class="tabs" aria-label="Pages">
+ <a href="#home" data-nav="home">Home</a>
+ <a href="#case" data-nav="case">Case</a>
+ <a href="#verdict" data-nav="verdict">Verdict</a>
+ <a href="#proof" data-nav="proof">Proof &amp; limits</a>
+</nav>
+
+<section class="view" id="view-home">
 <div class="hero">
  <h1>Two stories.<br>Evidence decides.</h1>
  <p class="lede">Buyer says paid. Seller says nothing entered.</p>
  <p class="sub">Both sides put claim and evidence in one file. GenLayer validators read it and stamp a verdict on-chain.</p>
+ <p style="margin-top:var(--s3)"><a class="cta" href="#case">Open a case</a></p>
 </div>
+<div class="proofstrip">
+ <div><b>Contract live</b><br><span class="mono">0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF</span><br>GenLayer Studio · 61999</div>
+ <div><b>First case judged</b><br>Case-1: ₦50,000 claimed, ₦45,000 incomplete. Stamp: not enough proof.</div>
+ <div><b>Holds no money</b><br>Verdict only. It cannot release USDT or refund naira.</div>
+</div>
+<div class="pager"><span></span><a class="next" href="#case">Next: Case</a></div>
+</section>
 
+<section class="view" id="view-case">
+<div class="hero" style="padding-bottom:0">
+ <h1 style="font-size:clamp(34px,6vw,56px)">The case file</h1>
+ <p class="sub">Write both stories. Add each side's evidence link. Then judge.</p>
+</div>
 <section class="folder" aria-label="Case file">
  <div class="casehead">
   <p class="example">Example case — edit both stories, or write your own.</p>
@@ -137,15 +172,33 @@ footer .mono{word-break:break-all}
  <div class="judgewrap"><button class="judge" id="judgeBtn" type="button">Judge this case</button></div>
  <p class="status" id="status" aria-live="polite"></p>
 
+</section>
+
+<div class="pager"><a href="#home">Back: Home</a><a class="next" href="#verdict">Next: Verdict</a></div>
+</section>
+
+<section class="view" id="view-verdict">
+<div class="hero" style="padding-bottom:0">
+ <h1 style="font-size:clamp(34px,6vw,56px)">The verdict</h1>
+ <p class="sub">Validators read the evidence. The stamp lands here, stored on-chain.</p>
+</div>
+<p class="status" id="status2" aria-live="polite"></p>
  <div class="verdict" id="out" aria-live="polite">
   <span class="stamp empty" id="v">Verdict will stamp here</span>
   <p id="r"></p>
   <small id="vnote">Connect wallet, then judge. The verdict and both transaction hashes appear here.</small>
   <div class="txs" id="txs"></div>
  </div>
+
+<div class="pager"><a href="#case">Back: Case</a><a class="next" href="#proof">Next: Proof &amp; limits</a></div>
 </section>
 
-<section class="block">
+<section class="view" id="view-proof">
+<div class="hero" style="padding-bottom:0">
+ <h1 style="font-size:clamp(34px,6vw,56px)">Proof &amp; limits</h1>
+ <p class="sub">How judging works, what is already on-chain, and what this cannot do.</p>
+</div>
+<section class="block" style="margin-top:var(--s3)">
  <h2>How it works</h2>
  <div class="grid">
   <div><b>1. Both sides speak</b>No one-sided screenshots. Each story and evidence link enters the same file.</div>
@@ -172,19 +225,22 @@ footer .mono{word-break:break-all}
  </div>
 </section>
 
-<footer>
- <div><b>P2P Judge</b><br>Two stories. Evidence decides.<br>Built on GenLayer.</div>
- <div>Contract<br><span class="mono">0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF</span></div>
- <div>Network<br>GenLayer Studio · 61999<br><a href="https://github.com/RaphaelC4/p2p-judge">Source on GitHub</a></div>
-</footer>
+
+<div class="pager"><a href="#verdict">Back: Verdict</a><a class="next" href="#case">Open a case</a></div>
+</section>
 </div>
+<footer class="site"><div class="fin">
+ <div><b>P2P Judge</b><br>Two stories. Evidence decides.<br>Built on GenLayer. Holds no money.</div>
+ <div>Contract<br><span class="mono">0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF</span><br>GenLayer Studio network · chain 61999</div>
+ <div>Pages<br><a href="#home">Home</a> · <a href="#case">Case</a> · <a href="#verdict">Verdict</a> · <a href="#proof">Proof &amp; limits</a><br><a href="https://github.com/RaphaelC4/p2p-judge">Source on GitHub</a></div>
+</div></footer>
 <script type="module">
 const CONTRACT="0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF";
 const CHAIN_HEX="0xf22f"; // 61999
 let account=null, client=null;
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"…"+a.slice(-4);
-function setStatus(t){$("status").textContent=t||""}
+function setStatus(t){$("status").textContent=t||"";const s2=$("status2");if(s2)s2.textContent=t||""}
 function showVerdict(stamp,reason,note,txs){
   const o=$("out");
   const v=$("v");v.textContent=stamp;v.classList.remove("empty");
@@ -241,7 +297,7 @@ $("judgeBtn").addEventListener("click",async()=>{
   const ev2=$("ev2").value.trim()||"none";
   const amt=$("amt").value.replace(/[^0-9]/g,"")||"0";
   if(buyer.length<=10||seller.length<=10){setStatus("Both claims need a little more detail.");return;}
-  $("judgeBtn").disabled=true;
+  $("judgeBtn").disabled=true;location.hash="verdict";
   try{
     setStatus("Opening case on-chain… confirm in wallet.");
     const before=Number(await client.readContract({address:CONTRACT,functionName:"get_case_count",args:[]}));
@@ -265,4 +321,17 @@ $("judgeBtn").addEventListener("click",async()=>{
     setStatus(e&&e.code===4001?"Wallet request declined. Nothing was sent.":"On-chain judging failed: "+String(e.message||e).slice(0,220));
   }finally{$("judgeBtn").disabled=false;}
 });
+
+const PAGES=["home","case","verdict","proof"];
+function showPage(){
+  let h=(location.hash||"#home").slice(1);
+  if(!PAGES.includes(h))h="home";
+  PAGES.forEach(pg=>{
+    document.getElementById("view-"+pg).classList.toggle("active",pg===h);
+    const a=document.querySelector('[data-nav="'+pg+'"]');if(pg===h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");
+  });
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",showPage);
+showPage();
 </script></body></html>
