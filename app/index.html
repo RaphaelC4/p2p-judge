@@ -127,7 +127,7 @@ footer.site .mono{word-break:break-all;font-size:13px}
 
 <section class="view" id="view-home">
 <div class="hero">
- <h1>Two stories.<br>Evidence decides.</h1>
+ <h1>Two stories.<br><span id="evidencePhrase">Evidence decides.</span></h1>
  <p class="lede">Buyer says paid. Seller says nothing entered.</p>
  <p class="sub">Both sides put claim and evidence in one file. GenLayer validators read it and stamp a verdict on-chain.</p>
  <p style="margin-top:var(--s3)"><a class="cta" href="#case">Open a case</a></p>
@@ -241,9 +241,23 @@ let account=null, client=null;
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"…"+a.slice(-4);
 function setStatus(t){$("status").textContent=t||"";const s2=$("status2");if(s2)s2.textContent=t||""}
+/* rough-notation@0.5.1 (MIT) marker annotations; plain if CDN/reduced-motion */
+let annotateFn=null, stampNote=null;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  import("https://esm.sh/rough-notation@0.5.1").then(m=>{
+    annotateFn=m.annotate;
+    const a=annotateFn($("evidencePhrase"),{type:"underline",color:"#b23a2e",strokeWidth:3,padding:2,animationDuration:700});
+    a.show();
+  }).catch(()=>{annotateFn=null;});
+}
 function showVerdict(stamp,reason,note,txs){
   const o=$("out");
   const v=$("v");v.textContent=stamp;v.classList.remove("empty");
+  if(annotateFn){try{
+    if(stampNote)stampNote.remove();
+    stampNote=annotateFn(v,{type:"circle",color:"#2e7d5b",strokeWidth:3,padding:10,animationDuration:800});
+    requestAnimationFrame(()=>stampNote.show());
+  }catch(e){}}
   $("r").textContent=reason;$("vnote").textContent=note;
   $("txs").innerHTML=txs||"";
   o.scrollIntoView({behavior:"smooth",block:"center"});
