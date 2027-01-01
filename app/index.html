@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2P Judge — two stories, evidence decides</title>
+<style>
+:root{
+--paper:#f3e5c3;--sheet:#fff8e7;--sheet2:#fdf1d3;--ink:#26324a;--ink-soft:#5a6378;
+--stamp:#b23a2e;--green:#2e7d5b;--gold:#d9a441;--line:#d8c493;
+--serif:Georgia,"Times New Roman",serif;--sans:Verdana,Geneva,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;color:var(--ink);font-family:var(--sans);
+background:
+repeating-linear-gradient(0deg,transparent 0 34px,color-mix(in srgb,var(--line) 28%,transparent) 34px 35px),
+radial-gradient(120% 70% at 50% 0%,#f8ecd0,var(--paper) 70%)}
+main{max-width:1180px;margin:auto;padding:20px 16px 56px}
+a,button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--stamp);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--ink-soft)}
+.top b{color:var(--ink)}
+h1{font-family:var(--serif);font-size:clamp(44px,9vw,92px);line-height:.95;margin:26px 0 6px;letter-spacing:-.02em}
+.lede{font-family:var(--serif);font-size:clamp(20px,3.4vw,30px);margin:0 0 8px}
+.sub{color:var(--ink-soft);font-size:15px;margin:0 0 26px;max-width:34em;line-height:1.55}
+.folder{position:relative;background:linear-gradient(180deg,#e8cf96,#dfc07e);border:2px solid #c8a85e;
+border-radius:6px 22px 10px 10px;padding:34px 14px 16px;box-shadow:0 18px 40px #7a5c1e33}
+.folder::before{content:"CASE FILE · P2P-001";position:absolute;top:-2px;left:-2px;background:#e8cf96;
+border:2px solid #c8a85e;border-bottom:0;border-radius:8px 18px 0 0;padding:8px 18px 10px;
+font-size:12px;font-weight:700;letter-spacing:.04em}
+.amount{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:4px 4px 16px}
+.amount label{font-family:var(--serif);font-size:19px}
+.amount input{width:150px;padding:10px 12px;border:0;border-bottom:3px solid var(--ink);
+background:transparent;font-family:var(--serif);font-size:24px;color:var(--ink);border-radius:0}
+.sides{display:grid;gap:14px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:18px;
+box-shadow:0 8px 18px #7a5c1e26;position:relative}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;
+background:repeating-linear-gradient(0deg,transparent 0 27px,color-mix(in srgb,var(--line) 45%,transparent) 27px 28px)}
+.sheet>*{position:relative}
+.sheet h2{font-family:var(--serif);margin:0 0 2px;font-size:28px}
+.who{color:var(--ink-soft);font-size:13px;margin:0 0 12px}
+.sheet.buyer{transform:rotate(-.6deg)}
+.sheet.seller{background:var(--sheet2);transform:rotate(.6deg)}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+textarea,input[type=url]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:6px;
+background:color-mix(in srgb,var(--sheet) 70%,white);color:var(--ink);font-size:16px;line-height:1.45}
+textarea{resize:vertical;min-height:84px}
+.evidence{margin:16px 4px 0}
+.judge{width:100%;margin-top:18px;padding:18px;border:2px solid var(--ink);border-radius:8px;
+background:var(--ink);color:var(--sheet);font-family:var(--serif);font-size:22px;cursor:pointer;
+box-shadow:0 6px 0 #141c2e;transition:transform .15s ease}
+.judge:active{transform:translateY(4px);box-shadow:0 2px 0 #141c2e}
+.verdict{margin-top:22px;background:var(--sheet);border:1.5px dashed var(--ink-soft);
+border-radius:6px;padding:22px 18px;text-align:center}
+.stamp{display:inline-block;font-family:var(--serif);font-weight:700;font-size:clamp(26px,6vw,44px);
+color:var(--green);border:4px double var(--green);border-radius:8px;padding:8px 20px;
+transform:rotate(-4deg);text-transform:uppercase;letter-spacing:.03em}
+.verdict p{font-family:var(--serif);font-size:19px;line-height:1.5;max-width:36em;margin:16px auto 6px}
+.verdict small{color:var(--ink-soft)}
+.how{display:grid;gap:10px;margin-top:30px;font-size:15px;line-height:1.55}
+.how div{border-top:2px solid var(--line);padding-top:12px}
+.how b{font-family:var(--serif);font-size:18px}
+footer{margin-top:34px;color:var(--ink-soft);font-size:13px;line-height:1.6}
+@media(min-width:820px){
+ main{padding:28px 32px 72px}
+ .sides{grid-template-columns:1fr 1fr;gap:22px}
+ .folder{padding:40px 28px 26px}
+ .how{grid-template-columns:1fr 1fr 1fr;gap:26px}
+ .judge{width:auto;padding:16px 44px}
+ .judgewrap{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+.sheet.buyer,.sheet.seller{transform:none}}
+</style></head>
+<body><main>
+<div class="top"><span><b>P2P Judge</b> · GenLayer</span><span>Demo case, ready to judge</span></div>
+
+<h1>Two stories.<br>Evidence decides.</h1>
+<p class="lede">Buyer says paid. Seller says nothing entered.</p>
+<p class="sub">Put both claims and the receipt link in the file. Validators read the evidence and stamp a verdict.</p>
+
+<section class="folder" aria-label="Case file">
+ <div class="amount"><label for="amt">Trade amount ₦</label>
+ <input id="amt" inputmode="numeric" value="50,000"></div>
+
+ <div class="sides">
+  <article class="sheet buyer">
+   <h2>The buyer</h2><p class="who">Story one</p>
+   <label for="buyer">Buyer claim</label>
+   <textarea id="buyer">I sent ₦50,000 to the seller account. Seller no release the USDT.</textarea>
+  </article>
+  <article class="sheet seller">
+   <h2>The seller</h2><p class="who">Story two</p>
+   <label for="seller">Seller claim</label>
+   <textarea id="seller">Alert no enter my bank. The receipt fit be fake.</textarea>
+  </article>
+ </div>
+
+ <div class="evidence">
+  <label for="ev">Evidence link — receipt, chat export, bank alert</label>
+  <input id="ev" type="url" placeholder="https://…">
+ </div>
+
+ <div class="judgewrap"><button class="judge" onclick="run()">Judge this case</button></div>
+
+ <div class="verdict" id="out" hidden aria-live="polite">
+  <span class="stamp" id="v"></span>
+  <p id="r"></p>
+  <small>Demo verdict. Live, the Intelligent Contract fetches the evidence and validators agree on-chain.</small>
+ </div>
+</section>
+
+<section class="how">
+ <div><b>Both sides speak.</b><br>No one-sided screenshots. Each story enters the same file.</div>
+ <div><b>Evidence is read.</b><br>Amount, account name, timing — checked against the trade.</div>
+ <div><b>Verdict is stamped.</b><br>Buyer, seller, or not enough proof. Stored on-chain.</div>
+</section>
+
+<footer>P2P Judge holds no money and cannot see inside your bank. It judges the evidence both sides submit. Built on GenLayer.</footer>
+</main>
+<script>
+function run(){
+ var o=document.getElementById('out');o.hidden=false;
+ document.getElementById('v').textContent='Buyer supported';
+ document.getElementById('r').textContent='Receipt amount and account name match the trade. Seller evidence shows no reversal.';
+ o.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script></body></html>
