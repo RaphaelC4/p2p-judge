@@ -5,6 +5,9 @@ Two traders, two stories. P2P Judge is an Intelligent Contract for Nigerian cryp
 
 I built this from real P2P pain: converting USDT to naira under seller countdowns, incomplete payments when rates changed, and scam attempts. Season 1 builder, continuing in Season 2.
 
+Repo: https://github.com/RaphaelC4/p2p-judge
+Live demo: https://raphaelc4.github.io/p2p-judge/
+
 Proof:
 - Contract (GenLayer Studio): 0xF3A519E3590F48e1E13d9cFd39AbBD35ceB193BF
 - open_case tx: 0x635051fadfef324a97d4cc36165f4ffb7386c92c8bce11c560c1495f6285d018
